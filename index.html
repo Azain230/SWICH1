@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Merchant Onboarding | SWICH</title>
+    <meta
+      name="description"
+      content="Secure merchant onboarding portal for SWICH with multi-step verification, document uploads, and draft saving."
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
+    <link rel="stylesheet" href="css/animations.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="brand-block">
+          <img src="assets/logo.png" alt="SWICH company logo" class="brand-logo" />
+          <div>
+            <h1>SWICH Merchant Onboarding</h1>
+            <p>Secure business verification and merchant setup</p>
+          </div>
+        </div>
+        <div class="header-meta">
+          <div class="progress-card">
+            <div class="progress-labels">
+              <span id="stepLabel">Step 1 of 6</span>
+              <span id="progressPercent">0%</span>
+            </div>
+            <div class="progress-bar" aria-hidden="true">
+              <div id="progressFill"></div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="layout">
+        <aside class="sidebar">
+          <div class="stepper" id="stepper"></div>
+          <div class="sidebar-card">
+            <h2>Need help?</h2>
+            <p>Fields marked with an asterisk are required. Uploads should be clear and legible.</p>
+          </div>
+        </aside>
+
+        <section class="content-card">
+          <form id="onboardingForm" novalidate>
+            <section class="step-panel active" data-step="1">
+              <div class="section-heading">
+                <span class="eyebrow">Step 1</span>
+                <h2>Business Information</h2>
+                <p>Share the essential details about your company and banking profile.</p>
+              </div>
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="companyName">Company Name <span class="required">*</span></label>
+                  <input id="companyName" name="companyName" type="text" required />
+                </div>
+                <div class="form-group">
+                  <label for="shortName">Short Name (If Any)</label>
+                  <input id="shortName" name="shortName" type="text"  required/>
+                </div>
+                <div class="form-group">
+                  <label for="businessType">Business Type <span class="required">*</span></label>
+                  <select id="businessType" name="businessType" required>
+                    <option value="">Select one</option>
+                    <option value="Individual">Individual</option>
+                    <option value="Sole Proprietorship">Sole Proprietorship</option>
+                    <option value="Partnership">Partnership</option>
+                    <option value="Public/Private Limited Company">Private Limited Company</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="natureOfBusiness">Nature of Business <span class="required">*</span></label>
+                  <select id="natureOfBusiness" name="natureOfBusiness" required>
+                    <option value="">Select one</option>
+                    <option value="Variety Store / Dollar Store">Variety Store / Dollar Store</option>
+                    <option value="Men's Clothing Store">Men's Clothing Store</option>
+                    <option value="Women's Fashion Boutique">Women's Fashion Boutique</option>
+                    <option value="Children's Apparel Shop">Children's Apparel Shop</option>
+                    <option value="Footwear / Shoe Retailer">Footwear / Shoe Retailer</option>
+                    <option value="Department Store">Department Store</option>
+                    <option value="Supermarket / Grocery Store">Supermarket / Grocery Store</option>
+                    <option value="Convenience Store">Convenience Store</option>
+                    <option value="Warehouse Club (Bulk Retail)">Warehouse Club (Bulk Retail)</option>
+                    <option value="Cosmetics & Beauty Supply Shop">Cosmetics &amp; Beauty Supply Shop</option>
+                    <option value="Jewelry & Watch Store">Jewelry &amp; Watch Store</option>
+                    <option value="Consumer Electronics Retailer">Consumer Electronics Retailer</option>
+                    <option value="Home Appliance Store">Home Appliance Store</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="registrationAuthority">Registration Authority <span class="required">*</span></label>
+                  <select id="registrationAuthority" name="registrationAuthority" required>
+                    <option value="">Select one</option>
+                    <option value="FBR">FBR (Federal Board of Revenue)</option>
+                    <option value="SECP">SECP (Securities and Exchange Commission of Pakistan)</option>
+                    <option value="ROF">ROF (Registrar of Firms)</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="ntn">NTN <span class="required">*</span></label>
+                  <input id="ntn" name="ntn" type="text" inputmode="numeric" data-validate="ntn" required/>
+                </div>
+                <div class="form-group">
+                  <label for="websiteUrl">Website / App URL <span class="required">*</span></label>
+                  <input id="websiteUrl" name="websiteUrl" type="url"  required/>
+                </div>
+                <div class="form-group">
+                  <label for="registeredPhone">Registered Phone <span class="required">*</span></label>
+                  <input id="registeredPhone" name="registeredPhone" type="tel" required data-validate="phone" />
+                </div>
+                <div class="form-group full-width">
+                  <label for="registeredAddress">Registered Business Address <span class="required">*</span></label>
+                  <textarea id="registeredAddress" name="registeredAddress" rows="3" required></textarea>
+                </div>
+                <div class="form-group full-width">
+                  <label for="correspondenceAddress">Correspondence Address(if other then registered address)</label>
+                  <textarea id="correspondenceAddress" name="correspondenceAddress" rows="3" required></textarea>
+                </div>
+                <div class="form-group">
+                  <label for="businessCaseDocument">Business Case / Description <span class="required">*</span></label>
+                  <textarea id="businessCaseDocument" name="businessCaseDocument" data-char-limit="320" rows="3" required></textarea>
+                  <small class="helper-text" id="businessCaseDocumentCounter">0 / 320 characters</small>
+                </div>
+                <div class="form-group">
+                  <label for="annualSales">Average Annual Sales (PKR) <span class="required">*</span></label>
+                  <select id="annualSales" name="annualSales" required>
+                    <option value="">Select range</option>
+                    <option value="Up to 25 Million">Up to PKR 25 Million</option>
+                    <option value="25M - 50 Million">PKR 25M – 50 Million</option>
+                    <option value="50M - 75 Million">PKR 50M – 75 Million</option>
+                    <option value="75M - 100 Million">PKR 75M – 100 Million</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="monthlySales">Average Monthly Sales (PKR) <span class="required">*</span></label>
+                  <select id="monthlySales" name="monthlySales" required>
+                    <option value="">Select range</option>
+                    <option value="Up to 2.5 Million">Up to PKR 2.5 Million</option>
+                    <option value="2.5M - 5 Million">PKR 2.5M – 5 Million</option>
+                    <option value="5M - 7.5 Million">PKR 5M – 7.5 Million</option>
+                    <option value="7.5M - 10 Million">PKR 7.5M – 10 Million</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="avgTransaction">Average Per Transaction Amount (PKR) <span class="required">*</span></label>
+                  <select id="avgTransaction" name="avgTransaction" required>
+                    <option value="">Select range</option>
+                    <option value="Up to 5,000">Up to PKR 5,000</option>
+                    <option value="5,000 - 10,000">PKR 5,000 – 10,000</option>
+                    <option value="10,000 - 15,000">PKR 10,000 – 15,000</option>
+                    <option value="15,000 - 20,000">PKR 15,000 – 20,000</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="bankName">Bank Name <span class="required">*</span></label>
+                  <select id="bankName" name="bankName" required>
+                    <option value="">Select bank</option>
+                    <option value="Alfalah Bank">Alfalah Bank</option>
+                    <option value="Allied Bank Limited (ABL)">Allied Bank Limited (ABL)</option>
+                    <option value="Askari Bank">Askari Bank</option>
+                    <option value="Bank Al Habib">Bank Al Habib</option>
+                    <option value="Bank Alfalah">Bank Alfalah</option>
+                    <option value="Bank Islami Pakistan">Bank Islami Pakistan</option>
+                    <option value="Bank of Khyber">Bank of Khyber</option>
+                    <option value="Bank of Punjab (BOP)">Bank of Punjab (BOP)</option>
+                    <option value="Dubai Islamic Bank Pakistan">Dubai Islamic Bank Pakistan</option>
+                    <option value="Faysal Bank">Faysal Bank</option>
+                    <option value="First Women Bank">First Women Bank</option>
+                    <option value="Habib Bank Limited (HBL)">Habib Bank Limited (HBL)</option>
+                    <option value="Habib Metropolitan Bank">Habib Metropolitan Bank</option>
+                    <option value="Industrial and Commercial Bank of China (ICBC)">Industrial and Commercial Bank of China (ICBC)</option>
+                    <option value="JS Bank">JS Bank</option>
+                    <option value="MCB Bank">MCB Bank</option>
+                    <option value="MCB Islamic Bank">MCB Islamic Bank</option>
+                    <option value="Meezan Bank">Meezan Bank</option>
+                    <option value="National Bank of Pakistan (NBP)">National Bank of Pakistan (NBP)</option>
+                    <option value="NRSP Microfinance Bank">NRSP Microfinance Bank</option>
+                    <option value="Samba Bank">Samba Bank</option>
+                    <option value="Silk Bank">Silk Bank</option>
+                    <option value="Sindh Bank">Sindh Bank</option>
+                    <option value="SME Bank">SME Bank</option>
+                    <option value="Soneri Bank">Soneri Bank</option>
+                    <option value="Standard Chartered Bank Pakistan">Standard Chartered Bank Pakistan</option>
+                    <option value="Summit Bank">Summit Bank</option>
+                    <option value="The Bank of Punjab">The Bank of Punjab</option>
+                    <option value="United Bank Limited (UBL)">United Bank Limited (UBL)</option>
+                    <option value="Zarai Taraqiati Bank (ZTBL)">Zarai Taraqiati Bank (ZTBL)</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="branchCode">Branch Code <span class="required">*</span></label>
+                  <input id="branchCode" name="branchCode" type="text" required />
+                </div>
+                <div class="form-group">
+                  <label for="iban">Bank Account Number / IBAN <span class="required">*</span></label>
+                  <input id="iban" name="iban" type="text"  required/>
+                </div>
+                <div class="form-group">
+                  <label for="accountTitle">Account Title <span class="required">*</span></label>
+                  <input id="accountTitle" name="accountTitle" type="text"  required/>
+                </div>
+                <div class="form-group">
+                  <label for="branchName">Branch Name <span class="required">*</span></label>
+                  <input id="branchName" name="branchName" type="text"  required/>
+                </div>
+              </div>
+            </section>
+
+            <section class="step-panel" data-step="2">
+              <div class="section-heading">
+                <span class="eyebrow">Step 2</span>
+                <h2>Owner Information</h2>
+                <p>Identify the ultimate beneficiary owner and primary contacts.</p>
+              </div>
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="ownerName">Owner / UBO Name <span class="required">*</span></label>
+                  <input id="ownerName" name="ownerName" type="text" required />
+                </div>
+                <div class="form-group">
+                  <label for="ownerCnic">Owner CNIC <span class="required">*</span></label>
+                  <input id="ownerCnic" name="ownerCnic" type="text" required data-validate="cnic" />
+                </div>
+                <div class="form-group">
+                  <label for="ownerDob">Date of Birth <span class="required">*</span></label>
+                  <input id="ownerDob" name="ownerDob" type="date"  required/>
+                </div>
+                <div class="form-group">
+                  <label for="ownerPhone">Owner Phone <span class="required">*</span></label>
+                  <input id="ownerPhone" name="ownerPhone" type="tel" required data-validate="phone" />
+                </div>
+                <div class="form-group">
+                  <label for="ownerEmail">Owner Email <span class="required">*</span></label>
+                  <input id="ownerEmail" name="ownerEmail" type="email" required data-validate="email" />
+                </div>
+                <div class="form-group">
+                  <label for="ownerNationality">Nationality <span class="required">*</span></label>
+                  <input id="ownerNationality" name="ownerNationality" type="text"  required/>
+                </div>
+                <div class="form-group full-width">
+                  <label for="ownerAddress">Residential Address <span class="required">*</span></label>
+                  <textarea id="ownerAddress" name="ownerAddress" rows="3" required></textarea>
+                </div>
+                <div class="form-group">
+                  <label for="pocName">Finance / Legal POC Name <span class="required">*</span></label>
+                  <input id="pocName" name="pocName" type="text"  required/>
+                </div>
+                <div class="form-group">
+                  <label for="pocDesignation">POC Designation <span class="required">*</span></label>
+                  <input id="pocDesignation" name="pocDesignation" type="text"  required/>
+                </div>
+                <div class="form-group">
+                  <label for="pocPhone">POC Contact Number <span class="required">*</span></label>
+                  <input id="pocPhone" name="pocPhone" type="tel" data-validate="phone"  required/>
+                </div>
+                <div class="form-group">
+                  <label for="pocEmail">POC Email <span class="required">*</span></label>
+                  <input id="pocEmail" name="pocEmail" type="email" data-validate="email"  required/>
+                </div>
+                <div class="form-group full-width">
+                  <label for="additionalOwners">Other Beneficial Owners <span class="required">*</span></label>
+                  <textarea id="additionalOwners" name="additionalOwners" rows="3" required></textarea>
+                </div>
+              </div>
+            </section>
+
+            <section class="step-panel" data-step="3">
+              <div class="section-heading">
+                <span class="eyebrow">Step 3</span>
+                <h2>Business Documents</h2>
+                <p>Select the business structure and upload the matching supporting documents.</p>
+              </div>
+              <div class="form-grid">
+
+
+                <div id="individualBusinessSection" class="form-group full-width conditional-section">
+                  <div class="form-grid">
+                  </div>
+                  <div class="form-group full-width">
+                    <label for="individualCnicFront">Valid CNIC Front <span class="required">*</span></label>
+                    <div class="upload-card" data-upload-field="individualCnicFront" data-accepted=".pdf,.jpg,.jpeg,.png">
+                      <input id="individualCnicFront" class="file-input" name="individualCnicFront" type="file" accept=".pdf,.jpg,.jpeg,.png" />
+                      <div class="dropzone" role="button" tabindex="0"><p><strong>Drag & drop</strong> your file here</p><p>PDF, JPG, PNG up to 8MB</p></div>
+                      <div class="file-preview-list"></div>
+                    </div>
+                  </div>
+                  <div class="form-group full-width">
+                    <label for="individualCnicBack">Valid CNIC Back <span class="required">*</span></label>
+                    <div class="upload-card" data-upload-field="individualCnicBack" data-accepted=".pdf,.jpg,.jpeg,.png">
+                      <input id="individualCnicBack" class="file-input" name="individualCnicBack" type="file" accept=".pdf,.jpg,.jpeg,.png" />
+                      <div class="dropzone" role="button" tabindex="0"><p><strong>Drag & drop</strong> your file here</p><p>PDF, JPG, PNG up to 8MB</p></div>
+                      <div class="file-preview-list"></div>
+                    </div>
+                  </div>
+                  <div class="form-group full-width">
+                    <label for="individualUtilityBill">Utility Bill <span class="required">*</span></label>
+                    <div class="upload-card" data-upload-field="individualUtilityBill" data-accepted=".pdf,.jpg,.jpeg,.png">
+                      <input id="individualUtilityBill" class="file-input" name="individualUtilityBill" type="file" accept=".pdf,.jpg,.jpeg,.png" />
+                      <div class="dropzone" role="button" tabindex="0"><p><strong>Drag & drop</strong> your file here</p><p>PDF, JPG, PNG up to 8MB</p></div>
+                      <div class="file-preview-list"></div>
+                    </div>
+                  </div>
+                </div>
+
+                <div id="soleProprietorBusinessSection" class="form-group full-width conditional-section hidden">
+                  <div class="form-grid">
+                  </div>
+                  <div class="form-group full-width">
+                    <label for="soleCnicFront">Valid CNIC Front <span class="required">*</span></label>
+                    <div class="upload-card" data-upload-field="soleCnicFront" data-accepted=".pdf,.jpg,.jpeg,.png">
+                      <input id="soleCnicFront" class="file-input" name="soleCnicFront" type="file" accept=".pdf,.jpg,.jpeg,.png" />
+                      <div class="dropzone" role="button" tabindex="0"><p><strong>Drag & drop</strong> your file here</p><p>PDF, JPG, PNG up to 8MB</p></div>
+                      <div class="file-preview-list"></div>
+                    </div>
+                  </div>
+                  <div class="form-group full-width">
+                    <label for="soleCnicBack">Valid CNIC Back <span class="required">*</span></label>
+                    <div class="upload-card" data-upload-field="soleCnicBack" data-accepted=".pdf,.jpg,.jpeg,.png">
+                      <input id="soleCnicBack" class="file-input" name="soleCnicBack" type="file" accept=".pdf,.jpg,.jpeg,.png" />
+                      <div class="dropzone" role="button" tabindex="0"><p><strong>Drag & drop</strong> your file here</p><p>PDF, JPG, PNG up to 8MB</p></div>
+                      <div class="file-preview-list"></div>
+                    </div>
+                  </div>
+                  <div class="form-group full-width">
+                    <label for="soleNtnDocument">Business Registration Document (NTN) <span class="required">*</span></label>
+                    <div class="upload-card" data-upload-field="soleNtnDocument" data-accepted=".pdf,.jpg,.jpeg,.png">
+                      <input id="soleNtnDocument" class="file-input" name="soleNtnDocument" type="file" accept=".pdf,.jpg,.jpeg,.png" />
+                      <div class="dropzone" role="button" tabindex="0"><p><strong>Drag & drop</strong> your file here</p><p>PDF, JPG, PNG up to 8MB</p></div>
+                      <div class="file-preview-list"></div>
+                    </div>
+                  </div>
+                  <div class="form-group full-width">
+                    <label for="soleUtilityBillBusiness">Utility Bill with Business Address <span class="required">*</span></label>
+                    <div class="upload-card" data-upload-field="soleUtilityBillBusiness" data-accepted=".pdf,.jpg,.jpeg,.png">
+                      <input id="soleUtilityBillBusiness" class="file-input" name="soleUtilityBillBusiness" type="file" accept=".pdf,.jpg,.jpeg,.png" />
+                      <div class="dropzone" role="button" tabindex="0"><p><strong>Drag & drop</strong> your file here</p><p>PDF, JPG, PNG up to 8MB</p></div>
+                      <div class="file-preview-list"></div>
+                    </div>
+                  </div>
+                </div>
+
+                <div id="partnershipBusinessSection" class="form-group full-width conditional-section hidden">
+                  <div class="form-grid">
+                    <div class="form-group">
+                      <label for="partnershipPartnerCount">How many partners are there? <span class="required">*</span></label>
+                      <input id="partnershipPartnerCount" name="partnershipPartnerCount" type="number" min="1" max="6"  required/>
+                    </div>
+                  </div>
+                  <div id="partnershipPartnerFields" class="partner-list"></div>
+                  <div class="form-group full-width">
+                    <label for="partnershipDeed">Registered Partnership Deed <span class="required">*</span></label>
+                    <div class="upload-card" data-upload-field="partnershipDeed" data-accepted=".pdf,.jpg,.jpeg,.png">
+                      <input id="partnershipDeed" class="file-input" name="partnershipDeed" type="file" accept=".pdf,.jpg,.jpeg,.png" />
+                      <div class="dropzone" role="button" tabindex="0"><p><strong>Drag & drop</strong> your file here</p><p>PDF, JPG, PNG up to 8MB</p></div>
+                      <div class="file-preview-list"></div>
+                    </div>
+                  </div>
+                  <div class="form-group full-width">
+                    <label for="partnershipFormC">Copy of Form C <span class="required">*</span></label>
+                    <div class="upload-card" data-upload-field="partnershipFormC" data-accepted=".pdf,.jpg,.jpeg,.png">
+                      <input id="partnershipFormC" class="file-input" name="partnershipFormC" type="file" accept=".pdf,.jpg,.jpeg,.png" />
+                      <div class="dropzone" role="button" tabindex="0"><p><strong>Drag & drop</strong> your file here</p><p>PDF, JPG, PNG up to 8MB</p></div>
+                      <div class="file-preview-list"></div>
+                    </div>
+                  </div>
+                  <div class="form-group full-width">
+                    <label for="partnershipFormD">Copy of Form D / Form 3 <span class="required">*</span></label>
+                    <div class="upload-card" data-upload-field="partnershipFormD" data-accepted=".pdf,.jpg,.jpeg,.png">
+                      <input id="partnershipFormD" class="file-input" name="partnershipFormD" type="file" accept=".pdf,.jpg,.jpeg,.png" />
+                      <div class="dropzone" role="button" tabindex="0"><p><strong>Drag & drop</strong> your file here</p><p>PDF, JPG, PNG up to 8MB</p></div>
+                      <div class="file-preview-list"></div>
+                    </div>
+                  </div>
+                  <div class="form-group full-width">
+                    <label for="partnershipNtnDocument">Business Registration Document (NTN) <span class="required">*</span></label>
+                    <div class="upload-card" data-upload-field="partnershipNtnDocument" data-accepted=".pdf,.jpg,.jpeg,.png">
+                      <input id="partnershipNtnDocument" class="file-input" name="partnershipNtnDocument" type="file" accept=".pdf,.jpg,.jpeg,.png" />
+                      <div class="dropzone" role="button" tabindex="0"><p><strong>Drag & drop</strong> your file here</p><p>PDF, JPG, PNG up to 8MB</p></div>
+                      <div class="file-preview-list"></div>
+                    </div>
+                  </div>
+                  <div class="form-group full-width">
+                    <label for="partnershipUtilityBill">Business Address Document (Utility Bill) <span class="required">*</span></label>
+                    <div class="upload-card" data-upload-field="partnershipUtilityBill" data-accepted=".pdf,.jpg,.jpeg,.png">
+                      <input id="partnershipUtilityBill" class="file-input" name="partnershipUtilityBill" type="file" accept=".pdf,.jpg,.jpeg,.png" />
+                      <div class="dropzone" role="button" tabindex="0"><p><strong>Drag & drop</strong> your file here</p><p>PDF, JPG, PNG up to 8MB</p></div>
+                      <div class="file-preview-list"></div>
+                    </div>
+                  </div>
+                </div>
+
+                <div id="companyBusinessSection" class="form-group full-width conditional-section hidden">
+                  <div class="form-grid">
+                    <div class="form-group">
+                      <label for="companyPartnerCount">How many partners are there? <span class="required">*</span></label>
+                      <input id="companyPartnerCount" name="companyPartnerCount" type="number" min="1" max="6"  required/>
+                    </div>
+                  </div>
+                  <div id="companyPartnerFields" class="partner-list"></div>
+                  <div class="form-group full-width">
+                    <label>Company Duration <span class="required">*</span></label>
+                    <div class="radio-group" role="radiogroup" aria-label="Company duration">
+                      <label class="radio-card"><input type="radio" name="companyAgeRange" value="less_than_18" /> <span>Less than 18 months</span></label>
+                      <label class="radio-card"><input type="radio" name="companyAgeRange" value="more_than_18" /> <span>More than 18 months</span></label>
+                    </div>
+                  </div>
+                  <div id="companyLess18Section" class="form-group full-width conditional-section hidden">
+                    <div class="form-group full-width">
+                      <label for="companyForm1">Form 1 <span class="required">*</span></label>
+                      <div class="upload-card" data-upload-field="companyForm1" data-accepted=".pdf,.jpg,.jpeg,.png">
+                        <input id="companyForm1" class="file-input" name="companyForm1" type="file" accept=".pdf,.jpg,.jpeg,.png" />
+                        <div class="dropzone" role="button" tabindex="0"><p><strong>Drag & drop</strong> your file here</p><p>PDF, JPG, PNG up to 8MB</p></div>
+                        <div class="file-preview-list"></div>
+                      </div>
+                    </div>
+                    <div class="form-group full-width">
+                      <label for="companyCtc">CTC <span class="required">*</span></label>
+                      <div class="upload-card" data-upload-field="companyCtc" data-accepted=".pdf,.jpg,.jpeg,.png">
+                        <input id="companyCtc" class="file-input" name="companyCtc" type="file" accept=".pdf,.jpg,.jpeg,.png" />
+                        <div class="dropzone" role="button" tabindex="0"><p><strong>Drag & drop</strong> your file here</p><p>PDF, JPG, PNG up to 8MB</p></div>
+                        <div class="file-preview-list"></div>
+                      </div>
+                    </div>
+                  </div>
+                  <div id="companyMore18Section" class="form-group full-width conditional-section hidden">
+                    <div class="form-group full-width">
+                      <label for="companyForm29">Form 29 <span class="required">*</span></label>
+                      <div class="upload-card" data-upload-field="companyForm29" data-accepted=".pdf,.jpg,.jpeg,.png">
+                        <input id="companyForm29" class="file-input" name="companyForm29" type="file" accept=".pdf,.jpg,.jpeg,.png" />
+                        <div class="dropzone" role="button" tabindex="0"><p><strong>Drag & drop</strong> your file here</p><p>PDF, JPG, PNG up to 8MB</p></div>
+                        <div class="file-preview-list"></div>
+                      </div>
+                    </div>
+                    <div class="form-group full-width">
+                      <label for="companyFormA">Form A <span class="required">*</span></label>
+                      <div class="upload-card" data-upload-field="companyFormA" data-accepted=".pdf,.jpg,.jpeg,.png">
+                        <input id="companyFormA" class="file-input" name="companyFormA" type="file" accept=".pdf,.jpg,.jpeg,.png" />
+                        <div class="dropzone" role="button" tabindex="0"><p><strong>Drag & drop</strong> your file here</p><p>PDF, JPG, PNG up to 8MB</p></div>
+                        <div class="file-preview-list"></div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="form-group full-width">
+                    <label for="companyMoa">Memorandum of Association (MOA) <span class="required">*</span></label>
+                    <div class="upload-card" data-upload-field="companyMoa" data-accepted=".pdf,.jpg,.jpeg,.png">
+                      <input id="companyMoa" class="file-input" name="companyMoa" type="file" accept=".pdf,.jpg,.jpeg,.png" />
+                      <div class="dropzone" role="button" tabindex="0"><p><strong>Drag & drop</strong> your file here</p><p>PDF, JPG, PNG up to 8MB</p></div>
+                      <div class="file-preview-list"></div>
+                    </div>
+                  </div>
+                  <div class="form-group full-width">
+                    <label for="companyAoa">Articles of Association (AOA) <span class="required">*</span></label>
+                    <div class="upload-card" data-upload-field="companyAoa" data-accepted=".pdf,.jpg,.jpeg,.png">
+                      <input id="companyAoa" class="file-input" name="companyAoa" type="file" accept=".pdf,.jpg,.jpeg,.png" />
+                      <div class="dropzone" role="button" tabindex="0"><p><strong>Drag & drop</strong> your file here</p><p>PDF, JPG, PNG up to 8MB</p></div>
+                      <div class="file-preview-list"></div>
+                    </div>
+                  </div>
+                  <div class="form-group full-width">
+                    <label for="companyNtnDocument">Business Registration Document (NTN) <span class="required">*</span></label>
+                    <div class="upload-card" data-upload-field="companyNtnDocument" data-accepted=".pdf,.jpg,.jpeg,.png">
+                      <input id="companyNtnDocument" class="file-input" name="companyNtnDocument" type="file" accept=".pdf,.jpg,.jpeg,.png" />
+                      <div class="dropzone" role="button" tabindex="0"><p><strong>Drag & drop</strong> your file here</p><p>PDF, JPG, PNG up to 8MB</p></div>
+                      <div class="file-preview-list"></div>
+                    </div>
+                  </div>
+                  <div class="form-group full-width">
+                    <label for="companyUtilityBill">Business Address Document (Utility Bill) <span class="required">*</span></label>
+                    <div class="upload-card" data-upload-field="companyUtilityBill" data-accepted=".pdf,.jpg,.jpeg,.png">
+                      <input id="companyUtilityBill" class="file-input" name="companyUtilityBill" type="file" accept=".pdf,.jpg,.jpeg,.png" />
+                      <div class="dropzone" role="button" tabindex="0"><p><strong>Drag & drop</strong> your file here</p><p>PDF, JPG, PNG up to 8MB</p></div>
+                      <div class="file-preview-list"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <section class="step-panel" data-step="4">
+              <div class="section-heading">
+                <span class="eyebrow">Step 4</span>
+                <h2>Review</h2>
+                <p>Confirm your information before submitting the application.</p>
+              </div>
+              <div id="reviewSummary" class="review-summary"></div>
+            </section>
+
+            <section class="step-panel" data-step="5">
+              <div class="section-heading">
+                <span class="eyebrow">Step 5</span>
+                <h2>Consent & Acknowledgment</h2>
+                <p>Review the onboarding requirements and accept the declarations.</p>
+              </div>
+              <div class="markdown-card" id="markdownContent">
+                <h2>Merchant Onboarding Requirements</h2>
+                <p>Please make sure the following documents and information are ready before submission:</p>
+                <ul>
+                  <li>Valid business registration certificate or incorporation document</li>
+                  <li>NTN certificate or tax registration record</li>
+                  <li>Owner CNIC front and back</li>
+                  <li>Recent business or shop photograph</li>
+                  <li>Accurate contact information for the legal and technical points of contact</li>
+                </ul>
+                <h3>Additional Declarations</h3>
+                <p>The information provided here must be accurate, complete, and current. SWICH reserves the right to request additional documentation if the review requires it.</p>
+                <p>Please ensure that file names are clear and that scans are legible. If a document is not available yet, upload the latest available statement and explain the situation in the verification notes.</p>
+              </div>
+              <div class="consent-box">
+                <label class="checkbox-card">
+                  <input id="consentAccepted" name="consentAccepted" type="checkbox" required />
+                  <span>I confirm all information supplied is accurate and I authorize SWICH to verify the provided documents.</span>
+                </label>
+              </div>
+            </section>
+
+            <div class="form-actions">
+              <button type="button" class="btn btn-secondary" id="prevBtn">Previous</button>
+              <button type="button" class="btn btn-primary" id="nextBtn">Next</button>
+              <button type="submit" class="btn btn-primary hidden" id="submitBtn">Submit Application</button>
+            </div>
+          </form>
+        </section>
+      </main>
+    </div>
+
+    <div id="statusToast" class="toast" role="status" aria-live="polite"></div>
+    <div id="loadingOverlay" class="loading-overlay hidden" aria-hidden="true">
+      <div class="spinner" aria-label="Loading"></div>
+    </div>
+
+    <script src="js/utils.js"></script>
+    <script src="js/validation.js"></script>
+    <script src="js/upload.js"></script>
+    <script src="js/stepper.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/google.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>
